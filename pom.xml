@@ -5,20 +5,26 @@
 
     <artifactId>keycloak-2fa-email-authenticator</artifactId>
     <groupId>com.mesutpiskin.keycloak</groupId>
-    <version>${keycloak.version}</version>
+    <version>${revision}</version>
 
-	<parent>
-		<groupId>it.pleaseopen</groupId>
-		<artifactId>keycloak-spis</artifactId>
-		<version>rolling</version>
-	</parent>
+    <properties>
+		
+		<maven.compiler.source>${java.version}</maven.compiler.source>
+		<maven.compiler.target>${java.version}</maven.compiler.target>
+
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <keycloak.version>${revision}</keycloak.version>
+
+        <maven-jar.plugin.version>3.5.0</maven-jar.plugin.version>
+        <!--junit.version>5.10.2</junit.version>
+        <mockito.version>5.14.2</mockito.version-->
+        
+    </properties>
 
     <modelVersion>4.0.0</modelVersion>
     <packaging>jar</packaging>
-
-    <properties>
-        <maven-jar.plugin.version>3.4.2</maven-jar.plugin.version>
-    </properties>
 
     <dependencies>
         <dependency>
