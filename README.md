@@ -46,3 +46,25 @@ Don't forget to configure your realm's SMTP settings, otherwise no email will be
 Create new browser login authentication flow and add Email OTP flow after Username Password Form.
 
 <img src="static/otp-form.png">
+
+## Manual build (please-open.it fork)
+
+The `pom.xml` uses dynamic varaibles to facilitate multi-module integration, continuous integration and broard Keycloak version set compatibility. To compile locally, you need to specify those variables through the command line :
+
+### Prrequisites
+* **JDK 21 or newer** installed locally.
+* **Up to date maven**.
+
+### Build commands
+
+Here is the generic command template :
+
+```bash
+mvn clean package -Drevision=<VERSION_DU_SPI> -Dkeycloak.version=<VERSION_KEYCLOAK> -Djava.version=<VERSION_JAVA>
+```
+
+
+And an actual example for a specific version :
+```bash
+mvn clean package -Drevision=$(git describe --tags) -Dkeycloak.version=26.7.0 -Djava.version=21
+```
