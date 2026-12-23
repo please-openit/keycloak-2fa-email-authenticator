@@ -102,9 +102,10 @@ public class EmailAuthenticatorForm extends AbstractUsernameFormAuthenticator {
 
         if (enteredCode.equals(code)) {
             if (Long.parseLong(ttl) < System.currentTimeMillis()) {
-                // expired
+                // expired: the code is dropped, so that the challenge sends a new one
                 context.getEvent().user(userModel).error(Errors.EXPIRED_CODE);
-                Response challengeResponse = challenge(context, Messages.EXPIRED_ACTION_TOKEN_SESSION_EXISTS, EmailConstants.CODE);
+                resetEmailCode(context);
+                Response challengeResponse = challenge(context, EmailConstants.EXPIRED_CODE_MESSAGE, EmailConstants.CODE);
                 context.failureChallenge(AuthenticationFlowError.EXPIRED_CODE, challengeResponse);
             } else {
                 // valid
