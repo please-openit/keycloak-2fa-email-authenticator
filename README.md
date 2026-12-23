@@ -66,5 +66,5 @@ mvn clean package -Drevision=<VERSION_DU_SPI> -Dkeycloak.version=<VERSION_KEYCLO
 
 And an actual example for a specific version :
 ```bash
-mvn clean package -Drevision=$(git describe --tags) -Dkeycloak.version=26.7.0 -Djava.version=21
+mvn clean package -Drevision=$(git describe --tags) -Dkeycloak.version=26.8.4 -Djava.version=21
 ```

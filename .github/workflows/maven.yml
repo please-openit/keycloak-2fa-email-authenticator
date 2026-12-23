@@ -25,4 +25,4 @@ jobs:
 
     - name: Build with Maven
       # Nous définissons la révision et la version cible de Java directement en paramètres
-      run: mvn -B package -Drevision=26.7.0 -Djava.version=21 --file pom.xml
+      run: mvn -B package -Drevision=26.8.4 -Djava.version=21 --file pom.xml
